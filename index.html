@@ -7,14 +7,14 @@
 
     <meta name="description" content="Portfólio profissional de Morgana GB. Experiência em SAP Security, IAM, Compliance e Segurança da Informação.">
 
-    <title>Morgana BRito | Portfólio</title>
+    <title>Morgana Brito | Portfólio</title>
 
     <!-- ÍCONES FONT AWESOME -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-
+        /* CORRIGIDO: de '-' para '*' para resetar as margens corretamente */
         * {
             margin: 0;
             padding: 0;
@@ -39,7 +39,8 @@
         header {
             padding: 22px 8%;
             display: flex;
-            justify-content: space-between;
+            /* CORRIGIDO: 'flex-end' joga o menu para o canto superior direito */
+            justify-content: flex-end;
             align-items: center;
             background: rgba(0, 0, 0, 0.30);
             flex-wrap: wrap;
@@ -357,6 +358,7 @@
 
             header {
                 flex-direction: column;
+                justify-content: center;
                 text-align: center;
                 padding: 20px 5%;
             }
