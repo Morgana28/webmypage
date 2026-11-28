@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Portfólio profissional de Morgana GB. Experiência em SAP Security, IAM, Compliance e Segurança da Informação.">
+    <meta name="description" content="Portfólio profissional de Morgana Brito. Experiência em SAP Security, IAM, Compliance e Segurança da Informação.">
 
     <title>Morgana Brito | Portfólio</title>
 
@@ -14,7 +14,6 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        /* CORRIGIDO: de '-' para '*' para resetar as margens corretamente */
         * {
             margin: 0;
             padding: 0;
@@ -39,7 +38,6 @@
         header {
             padding: 22px 8%;
             display: flex;
-            /* CORRIGIDO: 'flex-end' joga o menu para o canto superior direito */
             justify-content: flex-end;
             align-items: center;
             background: rgba(0, 0, 0, 0.30);
@@ -71,6 +69,40 @@
         nav a:hover {
             color: #ff70d9;
             background: rgba(255, 112, 217, 0.12);
+        }
+
+        /* SELETOR DE IDIOMA */
+
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(224, 170, 255, 0.45);
+            border-radius: 25px;
+            padding: 3px;
+            margin-left: 5px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: #ddd;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            color: white;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(90deg, #ab4edd, #635bf1);
+            color: white;
+            box-shadow: 0 0 10px rgba(171, 78, 221, 0.5);
         }
 
         /* CONTEÚDO PRINCIPAL */
@@ -518,11 +550,16 @@
 
     <header>
 
-        <nav aria-label="Menu principal">
-            <a href="#inicio">Início</a>
-            <a href="#sobre">Sobre mim</a>
-            <a href="#habilidades">Habilidades</a>
-            <a href="#contato">Contato</a>
+        <nav id="main-nav" aria-label="Menu principal">
+            <a href="#inicio" data-i18n="nav_home">Início</a>
+            <a href="#sobre" data-i18n="nav_about">Sobre mim</a>
+            <a href="#habilidades" data-i18n="nav_skills">Habilidades</a>
+            <a href="#contato" data-i18n="nav_contact">Contato</a>
+
+            <div class="lang-switcher" role="group" aria-label="Selecionar idioma / Select language">
+                <button type="button" class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
+                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            </div>
         </nav>
 
     </header>
@@ -535,17 +572,18 @@
 
             <img
                 src="Morgana.jpeg"
-                alt="Foto de Morgana"
+                alt="Foto de Morgana Brito"
+                id="profile-photo"
                 class="foto"
             >
 
             <div class="texto">
 
-                <h2>
+                <h2 data-i18n="hero_title">
                     Eu sou <span>Morgana Brito</span>
                 </h2>
 
-                <p>
+                <p data-i18n="hero_desc">
                     Profissional de Tecnologia da Informação,
                     com 11 anos de experiência, atuando em áreas
                     como SAP Security, IAM, Compliance e Segurança
@@ -562,11 +600,11 @@
 
                 <div class="botoes-apresentacao">
 
-                    <a href="#sobre" class="botao botao-sobre">
+                    <a href="#sobre" class="botao botao-sobre" data-i18n="btn_about">
                         Sobre mim <span aria-hidden="true">→</span>
                     </a>
 
-                    <a href="#contato" class="botao">
+                    <a href="#contato" class="botao" data-i18n="btn_talk">
                         Vamos conversar?
                     </a>
 
@@ -582,9 +620,9 @@
 
         <section id="sobre">
 
-            <h2>Sobre mim</h2>
+            <h2 data-i18n="about_title">Sobre mim</h2>
 
-            <p>
+            <p data-i18n="about_p1">
                 Sou Bacharel em Sistemas de Informação, com pós-graduação
                 em Design de Interação para Artefatos Digitais, e possuo
                 11 anos de experiência profissional na área de Tecnologia
@@ -594,7 +632,7 @@
                 soluções tecnológicas.
             </p>
 
-            <p>
+            <p data-i18n="about_p2">
                 Ao longo da minha carreira, acumulei aproximadamente
                 4 anos de experiência em Service Desk e suporte ao usuário,
                 atuando na resolução de incidentes e problemas relacionados
@@ -603,7 +641,7 @@
                 das operações de TI.
             </p>
 
-            <p>
+            <p data-i18n="about_p3">
                 Também possuo aproximadamente 4 anos de experiência em
                 Compliance e Segurança da Informação, trabalhando em
                 conjunto com equipes de segurança para garantir a aderência
@@ -613,7 +651,7 @@
                 segurança e processos corporativos.
             </p>
 
-            <p>
+            <p data-i18n="about_p4">
                 Possuo 3 anos de experiência em SAP Security, com atuação
                 em ambientes SAP ECC, SAP BW, SAP PI e SAP GRC, realizando
                 atividades de administração e governança de acessos,
@@ -623,7 +661,7 @@
                 relacionados a autorizações.
             </p>
 
-            <p>
+            <p data-i18n="about_p5">
                 Durante minha atuação em SAP Security, utilizei frequentemente
                 transações como PFCG, SU01, SUIM, SU10, SE16N, SE09, SE10,
                 SU53, SU53ADM e TRACE, apoiando atividades de manutenção
@@ -632,7 +670,7 @@
                 transportes.
             </p>
 
-            <p>
+            <p data-i18n="about_p6">
                 Minha experiência técnica também inclui conhecimentos em
                 Active Directory (AD), administração de servidores, macOS,
                 AWS, IAM, SAP GUI Scripting e automação de atividades com
@@ -642,7 +680,7 @@
                 de soluções e otimização de processos tecnológicos.
             </p>
 
-            <p>
+            <p data-i18n="about_p7">
                 Minha formação acadêmica contempla projetos de pesquisa
                 e produção científica, incluindo artigos relacionados
                 à interação humano-computador, usabilidade e experiência
@@ -651,7 +689,7 @@
                 e centradas nas pessoas.
             </p>
 
-            <p>
+            <p data-i18n="about_p8">
                 Tenho perfil analítico, raciocínio lógico, facilidade
                 de aprendizado, adaptabilidade e interesse contínuo em
                 inovação e desenvolvimento profissional. Acredito que
@@ -669,7 +707,7 @@
 
         <section id="habilidades">
 
-            <h2>Conhecimentos e interesses</h2>
+            <h2 data-i18n="skills_title">Conhecimentos e interesses</h2>
 
             <div class="habilidades">
 
@@ -679,16 +717,16 @@
                 <span>SAP PI</span>
                 <span>SAP GRC</span>
                 <span>IAM</span>
-                <span>Gestão de Acessos</span>
+                <span data-i18n="skill_access">Gestão de Acessos</span>
                 <span>Active Directory</span>
                 <span>VBScript</span>
                 <span>Python</span>
                 <span>HTML</span>
                 <span>JavaScript</span>
-                <span>Cibersegurança</span>
-                <span>Inteligência Artificial</span>
-                <span>Automação</span>
-                <span>UX e Usabilidade</span>
+                <span data-i18n="skill_cyber">Cibersegurança</span>
+                <span data-i18n="skill_ai">Inteligência Artificial</span>
+                <span data-i18n="skill_auto">Automação</span>
+                <span data-i18n="skill_ux">UX e Usabilidade</span>
 
             </div>
 
@@ -698,17 +736,17 @@
 
         <section id="contato">
 
-            <h2>Vamos nos conectar?</h2>
+            <h2 data-i18n="contact_title">Vamos nos conectar?</h2>
 
             <div class="links">
 
                 <a
-                    href="https://morgana28.github.io/webmypage/"
+                    href="https://morganabrito.com.br"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
                     <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    Meu Site
+                    <span data-i18n="contact_site">Meu Site</span>
                 </a>
 
                 <a
@@ -738,7 +776,7 @@
 
     <!-- RODAPÉ -->
 
-    <footer>
+    <footer data-i18n="footer_text">
         Desenvolvido por Morgana.BOT
     </footer>
 
@@ -746,6 +784,7 @@
 
     <a
         href="https://wa.me/5581995970744"
+        id="whatsapp-float"
         class="whatsapp-flutuante"
         target="_blank"
         rel="noopener noreferrer"
@@ -754,6 +793,119 @@
     >
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
     </a>
+
+    <!-- SCRIPT DE TRADUÇÃO -->
+    <script>
+        const translations = {
+            pt: {
+                page_title: "Morgana Brito | Portfólio",
+                meta_desc: "Portfólio profissional de Morgana Brito. Experiência em SAP Security, IAM, Compliance e Segurança da Informação.",
+                nav_aria: "Menu principal",
+                photo_alt: "Foto de Morgana Brito",
+                nav_home: "Início",
+                nav_about: "Sobre mim",
+                nav_skills: "Habilidades",
+                nav_contact: "Contato",
+                hero_title: "Eu sou <span>Morgana Brito</span>",
+                hero_desc: "Profissional de Tecnologia da Informação, com 11 anos de experiência, atuando em áreas como SAP Security, IAM, Compliance e Segurança da Informação. Tenho interesse em cibersegurança, inteligência artificial, programação, automação e transformação digital. Estou sempre buscando aprender, desenvolver novas habilidades e explorar as possibilidades da tecnologia para criar soluções inovadoras.",
+                btn_about: 'Sobre mim <span aria-hidden="true">→</span>',
+                btn_talk: "Vamos conversar?",
+                about_title: "Sobre mim",
+                about_p1: "Sou Bacharel em Sistemas de Informação, com pós-graduação em Design de Interação para Artefatos Digitais, e possuo 11 anos de experiência profissional na área de Tecnologia da Informação (TI), construindo uma trajetória diversificada que abrange suporte técnico, segurança da informação, compliance, administração de ambientes corporativos e soluções tecnológicas.",
+                about_p2: "Ao longo da minha carreira, acumulei aproximadamente 4 anos de experiência em Service Desk e suporte ao usuário, atuando na resolução de incidentes e problemas relacionados a hardware, software, sistemas operacionais e aplicações corporativas, contribuindo para a continuidade e eficiência das operações de TI.",
+                about_p3: "Também possuo aproximadamente 4 anos de experiência em Compliance e Segurança da Informação, trabalhando em conjunto com equipes de segurança para garantir a aderência às políticas, normas, controles e requisitos de conformidade da organização. Essa atuação me proporcionou conhecimentos sólidos em compliance, governança de acessos, controles de segurança e processos corporativos.",
+                about_p4: "Possuo 3 anos de experiência em SAP Security, com atuação em ambientes SAP ECC, SAP BW, SAP PI e SAP GRC, realizando atividades de administração e governança de acessos, manutenção e atualização de perfis de autorização, criação e provisionamento de usuários, concessão e revogação de acessos, além de análise e troubleshooting de problemas relacionados a autorizações.",
+                about_p5: "Durante minha atuação em SAP Security, utilizei frequentemente transações como PFCG, SU01, SUIM, SU10, SE16N, SE09, SE10, SU53, SU53ADM e TRACE, apoiando atividades de manutenção de roles, administração de usuários, análise de autorizações, investigação de falhas de acesso e acompanhamento de transportes.",
+                about_p6: "Minha experiência técnica também inclui conhecimentos em Active Directory (AD), administração de servidores, macOS, AWS, IAM, SAP GUI Scripting e automação de atividades com VBScript. Além disso, venho desenvolvendo conhecimentos em Python, com foco na criação de aplicações desktop, ampliando meu interesse por automação, desenvolvimento de soluções e otimização de processos tecnológicos.",
+                about_p7: "Minha formação acadêmica contempla projetos de pesquisa e produção científica, incluindo artigos relacionados à interação humano-computador, usabilidade e experiência do usuário (UX), fortalecendo minha visão sobre a importância de desenvolver soluções tecnológicas eficientes, acessíveis e centradas nas pessoas.",
+                about_p8: "Tenho perfil analítico, raciocínio lógico, facilidade de aprendizado, adaptabilidade e interesse contínuo em inovação e desenvolvimento profissional. Acredito que a tecnologia vai muito além de sistemas e códigos: ela é construída por pessoas, ideias e possibilidades. Gosto de aprender, compartilhar conhecimento e transformar desafios em oportunidades de crescimento, contribuindo para ambientes tecnológicos mais seguros, eficientes e alinhados às necessidades do negócio.",
+                skills_title: "Conhecimentos e interesses",
+                skill_access: "Gestão de Acessos",
+                skill_cyber: "Cibersegurança",
+                skill_ai: "Inteligência Artificial",
+                skill_auto: "Automação",
+                skill_ux: "UX e Usabilidade",
+                contact_title: "Vamos nos conectar?",
+                contact_site: "Meu Site",
+                footer_text: "Desenvolvido por Morgana.BOT",
+                wa_aria: "Entre em contato pelo WhatsApp",
+                wa_title: "Fale comigo pelo WhatsApp"
+            },
+            en: {
+                page_title: "Morgana Brito | Portfolio",
+                meta_desc: "Professional portfolio of Morgana Brito. Experience in SAP Security, IAM, Compliance, and Information Security.",
+                nav_aria: "Main navigation",
+                photo_alt: "Photo of Morgana Brito",
+                nav_home: "Home",
+                nav_about: "About me",
+                nav_skills: "Skills",
+                nav_contact: "Contact",
+                hero_title: "I am <span>Morgana Brito</span>",
+                hero_desc: "Information Technology professional with 11 years of experience in SAP Security, IAM, Compliance, and Information Security. Passionate about cybersecurity, artificial intelligence, programming, automation, and digital transformation. Continuously learning, developing new skills, and exploring technology to build innovative solutions.",
+                btn_about: 'About me <span aria-hidden="true">→</span>',
+                btn_talk: "Let's talk?",
+                about_title: "About me",
+                about_p1: "I hold a Bachelor's degree in Information Systems and a postgraduate degree in Interaction Design for Digital Artifacts, with 11 years of professional experience in Information Technology (IT). Throughout my career, I have built a versatile background spanning technical support, information security, compliance, enterprise environment administration, and technology solutions.",
+                about_p2: "Over my career, I accumulated approximately 4 years of experience in Service Desk and user support, resolving incidents and issues involving hardware, software, operating systems, and enterprise applications, ensuring business continuity and operational efficiency.",
+                about_p3: "I also have around 4 years of experience in Compliance and Information Security, working alongside security teams to ensure adherence to organizational policies, standards, controls, and regulatory compliance requirements. This role gave me solid expertise in compliance, access governance, security controls, and corporate processes.",
+                about_p4: "I have 3 years of experience in SAP Security across SAP ECC, SAP BW, SAP PI, and SAP GRC environments, performing access administration and governance, authorization role maintenance and updates, user creation and provisioning, access granting and revocation, as well as authorization analysis and troubleshooting.",
+                about_p5: "During my work in SAP Security, I regularly used transactions such as PFCG, SU01, SUIM, SU10, SE16N, SE09, SE10, SU53, SU53ADM, and TRACE to support role maintenance, user administration, authorization analysis, access failure investigation, and transport management.",
+                about_p6: "My technical background also includes Active Directory (AD), server administration, macOS, AWS, IAM, SAP GUI Scripting, and task automation with VBScript. Additionally, I have been developing skills in Python focused on building desktop applications, expanding my focus on automation, solution development, and IT process optimization.",
+                about_p7: "My academic background includes research projects and scientific publications featuring papers on human-computer interaction, usability, and user experience (UX), reinforcing my commitment to building efficient, accessible, and human-centered technological solutions.",
+                about_p8: "I have an analytical mindset, strong logical reasoning, quick learning ability, adaptability, and a continuous drive for innovation and professional growth. I believe technology goes far beyond systems and code—it is built by people, ideas, and possibilities. I enjoy learning, sharing knowledge, and turning challenges into growth opportunities, contributing to safer, more efficient, and business-aligned IT environments.",
+                skills_title: "Skills & Interests",
+                skill_access: "Access Management",
+                skill_cyber: "Cybersecurity",
+                skill_ai: "Artificial Intelligence",
+                skill_auto: "Automation",
+                skill_ux: "UX & Usability",
+                contact_title: "Let's connect?",
+                contact_site: "My Website",
+                footer_text: "Developed by Morgana.BOT",
+                wa_aria: "Contact via WhatsApp",
+                wa_title: "Chat with me on WhatsApp"
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.pt;
+
+            document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+            document.title = dict.page_title;
+
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.setAttribute('content', dict.meta_desc);
+
+            const nav = document.getElementById('main-nav');
+            if (nav) nav.setAttribute('aria-label', dict.nav_aria);
+
+            const photo = document.getElementById('profile-photo');
+            if (photo) photo.setAttribute('alt', dict.photo_alt);
+
+            const waFloat = document.getElementById('whatsapp-float');
+            if (waFloat) {
+                waFloat.setAttribute('aria-label', dict.wa_aria);
+                waFloat.setAttribute('title', dict.wa_title);
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            localStorage.setItem('site_lang', lang);
+        }
+
+        // Carrega o idioma salvo anteriormente (padrão: português)
+        const savedLang = localStorage.getItem('site_lang') || 'pt';
+        setLanguage(savedLang);
+    </script>
 
 </body>
 </html>
