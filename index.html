@@ -242,6 +242,26 @@
             text-align: justify;
         }
 
+        /* DESTAQUE DINÂMICO — SOBRE MIM */
+        #sobre {
+            background: linear-gradient(135deg, rgba(0, 105, 105, 0.20), rgba(64, 25, 105, 0.28));
+            border: 1px solid rgba(80, 220, 205, 0.30);
+            box-shadow: 0 14px 45px rgba(0, 0, 0, 0.18);
+            transition: background 0.7s ease, border-color 0.7s ease, box-shadow 0.7s ease, transform 0.7s ease;
+        }
+
+        #sobre:hover,
+        #sobre.is-active {
+            background: linear-gradient(135deg, rgba(0, 150, 145, 0.42), rgba(111, 55, 155, 0.48));
+            border-color: rgba(126, 245, 224, 0.72);
+            box-shadow: 0 18px 55px rgba(0, 190, 170, 0.20), 0 0 28px rgba(171, 78, 221, 0.18);
+            transform: translateY(-4px);
+        }
+
+        #sobre h2 { transition: color 0.6s ease; }
+        #sobre:hover h2,
+        #sobre.is-active h2 { color: #8ff7e6; }
+
         /* HABILIDADES */
 
         .habilidades {
@@ -293,52 +313,50 @@
             transform: translateY(-3px);
         }
 
-        /* WHATSAPP NA SEÇÃO DE CONTATO */
-
-        .links .whatsapp {
-            color: white;
-            background: #25D366;
-            border: 1px solid #25D366;
-            font-weight: bold;
+        .links .linkedin-feature {
+            min-width: min(100%, 360px);
+            padding: 20px 30px;
+            gap: 14px;
+            border: 2px solid rgba(143, 247, 230, 0.8);
+            border-radius: 18px;
+            color: #ffffff;
+            background: linear-gradient(110deg, #075b72, #176d83 45%, #5b3b91);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 0 22px rgba(75, 220, 205, 0.22);
+            font-size: 18px;
+            font-weight: 700;
         }
 
-        .links .whatsapp i {
-            font-size: 22px;
+        .links .linkedin-feature i:first-child { font-size: 30px; }
+        .links .linkedin-feature .linkedin-arrow { font-size: 14px; opacity: 0.85; }
+        .links .linkedin-feature:hover {
+            color: #fff;
+            background: linear-gradient(110deg, #087f91, #7250ad);
+            border-color: #a5fff0;
+            box-shadow: 0 14px 36px rgba(0, 190, 170, 0.32);
+            transform: translateY(-5px) scale(1.02);
         }
-
-        .links .whatsapp:hover {
-            color: white;
-            background: #128C7E;
-            border-color: #128C7E;
-            box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+/* BOTÃO FLUTUANTE DO LINKEDIN */
+        .linkedin-floating {
+            position: fixed; right: 26px; bottom: 26px; z-index: 1000;
+            display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+            max-width: calc(100vw - 32px); padding: 16px 22px;
+            border: 1px solid rgba(173, 255, 245, 0.9); border-radius: 999px;
+            color: #fff; background: linear-gradient(110deg, #075b72, #176d83 48%, #5b3b91);
+            box-shadow: 0 8px 28px rgba(0,0,0,.38), 0 0 20px rgba(75,220,205,.24);
+            text-decoration: none; font-size: 15px; font-weight: 700;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
         }
-
-        /* WHATSAPP FLUTUANTE */
-
-        .whatsapp-flutuante {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            width: 62px;
-            height: 62px;
-            background: #25D366;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 35px;
-            text-decoration: none;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
-            z-index: 9999;
-            transition: all 0.3s ease;
+        .linkedin-floating i:first-child { font-size: 25px; }
+        .linkedin-floating:hover {
+            color: #fff; background: linear-gradient(110deg, #087f91, #7250ad);
+            transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 34px rgba(0,190,170,.38);
         }
-
-        .whatsapp-flutuante:hover {
-            background: #128C7E;
-            transform: scale(1.12);
-            box-shadow: 0 0 20px rgba(37, 211, 102, 0.7);
+        .linkedin-floating:focus-visible { outline: 3px solid #ff70d9; outline-offset: 4px; }
+        @media (max-width: 600px) {
+            .linkedin-floating { right: 16px; bottom: 16px; padding: 14px 18px; font-size: 14px; }
+            .linkedin-floating i:first-child { font-size: 23px; }
         }
+        @media (prefers-reduced-motion: reduce) { .linkedin-floating { transition: none; } }
 
         /* ACESSIBILIDADE */
 
@@ -488,16 +506,9 @@
                 padding: 12px 18px;
                 font-size: 14px;
             }
-
-            .whatsapp-flutuante {
-                width: 55px;
-                height: 55px;
-                font-size: 31px;
-                bottom: 18px;
-                right: 18px;
-            }
-
-            footer {
+            .links .linkedin-feature { width: 100%; min-width: 0; font-size: 15px; padding: 17px 15px; }
+            .links .linkedin-feature i:first-child { font-size: 25px; }
+footer {
                 font-size: 13px;
             }
         }
@@ -738,63 +749,26 @@
 
             <h2 data-i18n="contact_title">Vamos nos conectar?</h2>
 
-            <div class="links">
 
-                <a
-                    href="https://morganabrito.com.br"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    <span data-i18n="contact_site">Meu Site</span>
-                </a>
-
-                <a
-                    href="https://wa.me/5581995970744"
-                    class="whatsapp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                    WhatsApp
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/in/morgana-brito-6b573570/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-                    LinkedIn
-                </a>
-
-            </div>
+            <p data-i18n="contact_invite">Acompanhe meu trabalho e conecte-se comigo pelo LinkedIn.</p>
 
         </section>
 
     </main>
 
+    <a class="linkedin-floating" href="https://www.linkedin.com/in/morgana-brito-6b573570/" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil de Morgana Brito no LinkedIn">
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+        <span data-i18n="contact_linkedin">Conecte-se comigo no LinkedIn</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+
     <!-- RODAPÉ -->
 
     <footer data-i18n="footer_text">
-        Desenvolvido por Morgana.BOT
+        Desenvolvido por morgana.bot
     </footer>
 
-    <!-- WHATSAPP FLUTUANTE -->
-
-    <a
-        href="https://wa.me/5581995970744"
-        id="whatsapp-float"
-        class="whatsapp-flutuante"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Entre em contato pelo WhatsApp"
-        title="Fale comigo pelo WhatsApp"
-    >
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    </a>
-
-    <!-- SCRIPT DE TRADUÇÃO -->
+<!-- SCRIPT DE TRADUÇÃO -->
     <script>
         const translations = {
             pt: {
@@ -826,10 +800,9 @@
                 skill_auto: "Automação",
                 skill_ux: "UX e Usabilidade",
                 contact_title: "Vamos nos conectar?",
-                contact_site: "Meu Site",
-                footer_text: "Desenvolvido por Morgana.BOT",
-                wa_aria: "Entre em contato pelo WhatsApp",
-                wa_title: "Fale comigo pelo WhatsApp"
+                contact_linkedin: "Conecte-se comigo no LinkedIn",
+                contact_invite: "Acompanhe meu trabalho e conecte-se comigo pelo LinkedIn.",
+                footer_text: "Desenvolvido por Morgana Brito",
             },
             en: {
                 page_title: "Morgana Brito | Portfolio",
@@ -860,12 +833,23 @@
                 skill_auto: "Automation",
                 skill_ux: "UX & Usability",
                 contact_title: "Let's connect?",
-                contact_site: "My Website",
-                footer_text: "Developed by Morgana.BOT",
-                wa_aria: "Contact via WhatsApp",
-                wa_title: "Chat with me on WhatsApp"
+                contact_linkedin: "Connect with me on LinkedIn",
+                contact_invite: "Follow my work and connect with me on LinkedIn.",
+                footer_text: "Developed by Morgana Brito",
             }
         };
+
+
+        // Realça a seção Sobre mim quando ela entra na área visível durante a rolagem.
+        const aboutSection = document.getElementById('sobre');
+        if (aboutSection && 'IntersectionObserver' in window) {
+            const aboutObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    aboutSection.classList.toggle('is-active', entry.isIntersecting);
+                });
+            }, { threshold: 0.28 });
+            aboutObserver.observe(aboutSection);
+        }
 
         function setLanguage(lang) {
             const dict = translations[lang] || translations.pt;
@@ -882,17 +866,16 @@
             const photo = document.getElementById('profile-photo');
             if (photo) photo.setAttribute('alt', dict.photo_alt);
 
-            const waFloat = document.getElementById('whatsapp-float');
-            if (waFloat) {
-                waFloat.setAttribute('aria-label', dict.wa_aria);
-                waFloat.setAttribute('title', dict.wa_title);
-            }
-
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key]) {
                     el.innerHTML = dict[key];
                 }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
             });
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
